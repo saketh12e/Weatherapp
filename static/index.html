@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            color: black;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1, h2 {
+            border-bottom: 1px solid black;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .search-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid black;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid black;
+            background-color: white;
+            color: black;
+            margin-bottom: 15px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            border: 1px solid black;
+            background-color: white;
+            color: black;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        button:hover {
+            background-color: black;
+            color: white;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .weather-card, .forecast-section, .history-section, .info-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid black;
+        }
+        
+        .weather-info {
+            margin-top: 15px;
+        }
+        
+        .weather-info p {
+            margin-bottom: 5px;
+        }
+        
+        .forecast-grid {
+            margin-top: 15px;
+        }
+        
+        .forecast-item {
+            border: 1px solid black;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .history-list {
+            margin-top: 15px;
+        }
+        
+        .history-item {
+            border: 1px solid black;
+            padding: 10px;
+            margin-bottom: 5px;
+        }
+        
+        .error {
+            background-color: white;
+            color: black;
+            border: 2px solid black;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Weather Application</h1>
+        
+        <div class="search-section">
+            <form id="weatherForm">
+                <label for="location">Enter Location:</label>
+                <input 
+                    type="text" 
+                    id="location" 
+                    name="location" 
+                    placeholder="City name, ZIP code, or coordinates (lat,lon)"
+                    required
+                >
+                <button type="submit" id="currentWeatherBtn">Get Current Weather</button>
+                <button type="button" id="forecastBtn">Get 5-Day Forecast</button>
+            </form>
+        </div>
+
+        <div id="loading" class="loading hidden">Loading...</div>
+        <div id="error" class="error hidden"></div>
+        
+        <div id="currentWeather" class="weather-card hidden">
+            <h2>Current Weather</h2>
+            <div class="weather-info"></div>
+        </div>
+
+        <div id="forecast" class="forecast-section hidden">
+            <h2>5-Day Forecast</h2>
+            <div class="forecast-grid"></div>
+        </div>
+
+        <div class="history-section">
+            <h2>Recent Queries</h2>
+            <button id="loadHistoryBtn">Load Query History</button>
+            <div id="queryHistory" class="history-list"></div>
+        </div>
+
+        <div class="info-section">
+            <button id="infoBtn">Developer Info</button>
+            <div id="developerInfo" class="info-content hidden"></div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
